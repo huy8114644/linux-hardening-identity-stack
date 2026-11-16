@@ -39,6 +39,7 @@ def test_defaults_require_opt_in():
     assert defaults["cis_apply_changes"] is False
     assert defaults["cis_manage_firewall"] is False
     assert defaults["cis_manage_pam"] is False
+    assert defaults["cis_pwquality_minlen"] >= 14
 
 
 def test_realm_uses_pkce_without_implicit_or_password_grants():
