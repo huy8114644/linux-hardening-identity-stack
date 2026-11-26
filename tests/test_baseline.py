@@ -17,6 +17,16 @@ def test_all_yaml_documents_parse():
         assert yaml.safe_load(path.read_text()) is not None, path
 
 
+def test_identity_services_keep_expected_host_exposure():
+    compose = yaml.safe_load(
+        (ROOT / "identity/docker-compose/docker-compose.yml").read_text()
+    )
+    services = compose["services"]
+    assert services["keycloak"]["ports"] == ["127.0.0.1:8080:8080"]
+    assert "ports" not in services["openldap"]
+    assert "ports" not in services["postgres"]
+
+
 def test_ssh_template_renders_both_profiles_and_custom_port():
     role = ROOT / "roles/cis_hardening"
     defaults = yaml.safe_load((role / "defaults/main.yml").read_text())
