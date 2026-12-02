@@ -27,6 +27,23 @@ def test_identity_services_keep_expected_host_exposure():
     assert "ports" not in services["postgres"]
 
 
+def test_identity_compose_requires_passwords_and_postgres_healthcheck():
+    compose = yaml.safe_load(
+        (ROOT / "identity/docker-compose/docker-compose.yml").read_text()
+    )
+    services = compose["services"]
+    password_fields = [
+        services["postgres"]["environment"]["POSTGRES_PASSWORD"],
+        services["openldap"]["environment"]["LDAP_ADMIN_PASSWORD"],
+        services["keycloak"]["environment"]["KC_DB_PASSWORD"],
+        services["keycloak"]["environment"]["KC_BOOTSTRAP_ADMIN_PASSWORD"],
+    ]
+    for value in password_fields:
+        assert isinstance(value, str)
+        assert value.startswith("${") and ":?" in value
+    assert services["keycloak"]["depends_on"]["postgres"]["condition"] == "service_healthy"
+
+
 def test_ssh_template_renders_both_profiles_and_custom_port():
     role = ROOT / "roles/cis_hardening"
     defaults = yaml.safe_load((role / "defaults/main.yml").read_text())
