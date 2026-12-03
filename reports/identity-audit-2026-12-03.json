@@ -1,0 +1,8 @@
+{
+  "audit_timestamp": "2026-12-03T16:30:01Z",
+  "stack": "Linux Hardening & Keycloak Identity",
+  "cis_profile": "level1",
+  "realm": "enterprise-corp",
+  "federation": "OpenLDAP read-only",
+  "status": "HEALTHY"
+}
