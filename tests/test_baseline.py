@@ -44,6 +44,23 @@ def test_identity_compose_requires_passwords_and_postgres_healthcheck():
     assert services["keycloak"]["depends_on"]["postgres"]["condition"] == "service_healthy"
 
 
+def test_identity_compose_mounts_and_network_isolation():
+    compose = yaml.safe_load(
+        (ROOT / "identity/docker-compose/docker-compose.yml").read_text()
+    )
+    services = compose["services"]
+    for name in ("postgres", "openldap", "keycloak"):
+        assert services[name]["networks"] == ["backend"]
+    assert any(
+        v.endswith(":ro") and "/opt/keycloak/data/import" in v
+        for v in services["keycloak"]["volumes"]
+    )
+    assert any(
+        v.endswith(":ro") and "/container/service/slapd/assets/config/bootstrap/ldif/custom" in v
+        for v in services["openldap"]["volumes"]
+    )
+
+
 def test_ssh_template_renders_both_profiles_and_custom_port():
     role = ROOT / "roles/cis_hardening"
     defaults = yaml.safe_load((role / "defaults/main.yml").read_text())
