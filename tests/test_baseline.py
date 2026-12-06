@@ -61,6 +61,18 @@ def test_identity_compose_mounts_and_network_isolation():
     )
 
 
+def test_identity_compose_declares_volumes_and_backend_network():
+    compose = yaml.safe_load(
+        (ROOT / "identity/docker-compose/docker-compose.yml").read_text()
+    )
+    assert set(compose["volumes"].keys()) == {
+        "postgres_data",
+        "ldap_data",
+        "ldap_config",
+    }
+    assert "backend" in compose["networks"]
+
+
 def test_ssh_template_renders_both_profiles_and_custom_port():
     role = ROOT / "roles/cis_hardening"
     defaults = yaml.safe_load((role / "defaults/main.yml").read_text())
