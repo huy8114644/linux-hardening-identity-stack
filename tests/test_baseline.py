@@ -73,6 +73,15 @@ def test_identity_compose_declares_volumes_and_backend_network():
     assert "backend" in compose["networks"]
 
 
+def test_identity_compose_disallows_privileged_and_host_network():
+    compose = yaml.safe_load(
+        (ROOT / "identity/docker-compose/docker-compose.yml").read_text()
+    )
+    for name, service in compose["services"].items():
+        assert service.get("privileged", False) is False, name
+        assert service.get("network_mode") != "host", name
+
+
 def test_ssh_template_renders_both_profiles_and_custom_port():
     role = ROOT / "roles/cis_hardening"
     defaults = yaml.safe_load((role / "defaults/main.yml").read_text())
