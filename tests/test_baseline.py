@@ -82,6 +82,16 @@ def test_identity_compose_disallows_privileged_and_host_network():
         assert service.get("network_mode") != "host", name
 
 
+def test_identity_compose_uses_pinned_image_tags():
+    compose = yaml.safe_load(
+        (ROOT / "identity/docker-compose/docker-compose.yml").read_text()
+    )
+    for name, service in compose["services"].items():
+        image = service["image"]
+        assert ":" in image, name
+        assert not image.endswith(":latest"), name
+
+
 def test_ssh_template_renders_both_profiles_and_custom_port():
     role = ROOT / "roles/cis_hardening"
     defaults = yaml.safe_load((role / "defaults/main.yml").read_text())
