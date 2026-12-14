@@ -14,7 +14,9 @@ The role never unloads filesystem modules or flushes unrelated firewall tables. 
 
 The environment generator creates a mode-0600 .env and refuses to overwrite it. Keycloak realm import occurs on initial startup; it does not reconcile an existing realm. The LDAP reconciler creates or updates one named component and never logs credentials.
 
-The included bind account is the lab LDAP administrator. Production requires a read-only service DN with explicit directory ACLs. There are no sample user passwords or test employees. Establish an LDAP user, perform an OIDC authorization-code + PKCE login and test a SAML SP separately before claiming federation works end to end.
+The included federation bind account is the lab LDAP administrator. Keycloak's federation `READ_ONLY` setting prevents updates through that component; it does not restrict what the LDAP account can do. Before using federation outside this isolated lab, configure a dedicated bind DN with directory ACLs granting only the required read access. Production also requires TLS, certificate and hostname validation, and external secrets.
+
+There are no sample user passwords or test employees. Establish an LDAP user, perform an OIDC authorization-code + PKCE login and test a SAML SP separately before claiming federation works end to end.
 
 Stopping Compose keeps volumes. Back up PostgreSQL with pg_dump and LDAP with slapcat; test restoration. Credential rotation must coordinate persisted service state; changing .env alone does not rotate existing credentials.
 
