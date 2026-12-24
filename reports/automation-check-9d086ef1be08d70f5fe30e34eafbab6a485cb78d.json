@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "evidence_type": "local_validation",
+  "status": "passed",
+  "synthetic": false,
+  "checked_at": "2026-12-24T18:08:44Z",
+  "date": "2026-12-24",
+  "repository": "linux-hardening-identity-stack",
+  "source_commit": "9d086ef1be08d70f5fe30e34eafbab6a485cb78d",
+  "tool": "make check",
+  "command": "make check",
+  "exit_code": 0,
+  "duration_ms": 3228,
+  "output_sha256": "6d14b4c48fca8201b05eef63c72fa44d731a0e5251246e150aa0e99f28cae943",
+  "output_excerpt": "/data/claude/devsecops-portfolio/linux-hardening-identity-stack/.venv/bin/ruff check identity/scripts tests\nAll checks passed!\n/data/claude/devsecops-portfolio/linux-hardening-identity-stack/.venv/bin/pytest -q\n...........                                                              [100%]\n11 passed in 0.36s\n/data/claude/devsecops-portfolio/linux-hardening-identity-stack/.venv/bin/ansible-playbook --syntax-check playbooks/site.yml\n[WARNING]: provided hosts list is empty, only localhost is available. Note that\nthe implicit localhost does not match 'all'\n\nplaybook: playbooks/site.yml\nDB_PASSWORD=validation LDAP_ADMIN_PASSWORD=validation KEYCLOAK_ADMIN_PASSWORD=validation docker compose -f identity/docker-compose/docker-compose.yml config --quiet",
+  "limitations": [
+    "Local validation only",
+    "GitHub CI, deployment, cloud state and runtime remediation are not asserted"
+  ]
+}
