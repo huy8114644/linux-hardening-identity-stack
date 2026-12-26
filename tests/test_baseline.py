@@ -80,6 +80,8 @@ def test_identity_compose_disallows_privileged_and_host_network():
     for name, service in compose["services"].items():
         assert service.get("privileged", False) is False, name
         assert service.get("network_mode") != "host", name
+        assert service.get("pid") != "host", name
+        assert service.get("ipc") != "host", name
 
 
 def test_identity_compose_uses_pinned_image_tags():
